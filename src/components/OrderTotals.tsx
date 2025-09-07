@@ -1,14 +1,15 @@
 import { formatCurrency } from "../helpers"
+import type { OrderActions } from "../reducers/order-reducer"
 import type { OrderItem } from "../types"
 import { useCallback } from "react"
 
 type OrderTotalsProps = {
     order: OrderItem[],
     tip: number,
-    placeOrder: () => void
+    dispatch: React.Dispatch<OrderActions>
 }
 
-export default function OrderTotals({order, tip, placeOrder}: OrderTotalsProps) {
+export default function OrderTotals({order, tip, dispatch}: OrderTotalsProps) {
 
     const subtotalAmount = useCallback(() => order.reduce( (total, item) => 
         total + (item.quantity* item.price),0)
@@ -32,7 +33,7 @@ export default function OrderTotals({order, tip, placeOrder}: OrderTotalsProps) 
         </div>
         <button className="w-full bg-black p-3 uppercase text-white font-bold mt-10 disabled:opacity-10 cursor-pointer"
         disabled={totalAmount()=== 0}
-        onClick={placeOrder}
+        onClick={()=> dispatch({type:'place-order'})}
         >
             Guardar Orden
         </button>
